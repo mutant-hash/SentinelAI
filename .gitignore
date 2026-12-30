@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Database
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Large raw datasets
+dataset/ml_dataset/
+
+# Temporary files
+*.log
+.DS_Store
+.vscode/

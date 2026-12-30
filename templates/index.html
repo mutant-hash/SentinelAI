@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SentinelAI | Security Operations Center</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">S</div>
+
+                <div>
+                    <h2>SentinelAI</h2>
+                    <span>THREAT INTELLIGENCE</span>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#" class="nav-item active">◈ Overview</a>
+                <a href="#alerts" class="nav-item">◉ Security Alerts</a>
+                <a href="#network" class="nav-item">⌘ Network Analysis</a>
+                <a href="#activity" class="nav-item">◷ Activity</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span class="status-dot"></span>
+                SYSTEM OPERATIONAL
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">SECURITY OPERATIONS CENTER</p>
+                    <h1>Threat Overview</h1>
+                </div>
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    All Systems Operational
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME -->
+            <section class="welcome">
+
+                <div>
+                    <p class="eyebrow">INTELLIGENT SECURITY MONITORING</p>
+
+                    <h2>Welcome to SentinelAI.</h2>
+
+                    <p>
+                        Monitor suspicious activity, detect network threats,
+                        and analyze security events from one centralized dashboard.
+                    </p>
+                </div>
+
+                <div class="welcome-symbol">⌘</div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Alerts</p>
+                    <h2 id="total-alerts">--</h2>
+                    <span>Rule-based detection</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>High Severity</p>
+                    <h2 id="high-alerts">--</h2>
+                    <span>Critical attention required</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Medium Severity</p>
+                    <h2 id="medium-alerts">--</h2>
+                    <span>Suspicious activity</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>ML Attacks</p>
+                    <h2 id="ml-attacks">--</h2>
+                    <span>Random Forest detection</span>
+                </div>
+                
+                <div class="stat-card">
+                    <p>New Alerts</p>
+                    <h2 id="new-alerts">--</h2>
+                    <span>Awaiting investigation</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Acknowledged</p>
+                    <h2 id="acknowledged-alerts">--</h2>
+                    <span>Under investigation</span>
+                </div>
+
+                <div class="stat-card">
+                     <p>Resolved</p>
+                     <h2 id="resolved-alerts">--</h2>
+                     <span>Successfully closed</span>
+                </div>
+            </section>
+
+
+            <!-- CHARTS -->
+            <section class="charts-grid" id="activity">
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">SECURITY INSIGHTS</p>
+                            <h3>Alert Distribution</h3>
+                        </div>
+                    </div>
+
+                    <canvas id="alertChart"></canvas>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">THREAT INTELLIGENCE</p>
+                            <h3>Detection Engines</h3>
+                        </div>
+                    </div>
+
+                    <div class="engine-list">
+
+                        <div class="engine">
+                            <div class="engine-icon">01</div>
+
+                            <div>
+                                <strong>Rule-Based Engine</strong>
+                                <p>Authentication threat detection</p>
+                            </div>
+
+                            <span class="engine-status">ACTIVE</span>
+                        </div>
+
+                        <div class="engine">
+                            <div class="engine-icon">02</div>
+
+                            <div>
+                                <strong>Random Forest ML</strong>
+                                <p>Network traffic classification</p>
+                            </div>
+
+                            <span class="engine-status">ACTIVE</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ALERT TABLE -->
+            <section class="panel alerts-panel" id="alerts">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">MONITORING</p>
+                        <h3>Recent Security Alerts</h3>
+                    </div>
+
+                    <button id="refresh-alerts" class="refresh-btn">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+                <div class="alert-filters">
+                    <label for="severity-filter">Filter by Severity:</label>
+
+                    <select id="severity-filter">
+                        <option value="ALL">All Alerts</option>
+                        <option value="HIGH">High Severity</option>
+                        <option value="MEDIUM">Medium Severity</option>
+                    </select>
+
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                       <thead>
+                         <tr>
+                            <th>ALERT ID</th>
+                            <th>THREAT TYPE</th>
+                            <th>SOURCE IP</th>
+                            <th>SEVERITY</th>
+                            <th>DETECTED AT</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                            <th>INVESTIGATE</th>
+                         </tr>
+                      </thead>
+
+                        <tbody id="alerts-table">
+
+                            <tr>
+                                <td colspan="8" class="empty-state">
+                                    Loading security alerts...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+         
+            <!-- ALERT INVESTIGATION MODAL -->
+            <div id="alert-modal" class="alert-modal"> 
+               <div class="alert-modal-content">
+
+                  <div class="panel-heading">
+                      <h3>Alert Investigation</h3>
+                      <button id="close-alert-modal" class="refresh-btn">
+                ✕ Close
+                      </button>
+                  </div>
+
+                  <div id="alert-details">
+                      <!-- Alert information will appear here -->
+                  </div>
+
+                </div>
+
+            </div>
+
+            <!-- NETWORK ANALYSIS -->
+            <section class="panel network-panel" id="network">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">MACHINE LEARNING</p>
+                        <h3>Network Traffic Analysis</h3>
+                    </div>
+
+                    <span class="ml-badge">RANDOM FOREST</span>
+
+                </div>
+
+                <p class="network-description">
+                    Upload a CIC-IDS2017-compatible network traffic CSV
+                    to classify network flows as benign or suspicious.
+                </p>
+
+                <div class="upload-area">
+
+                    <input
+                        type="file"
+                        id="network-file"
+                        accept=".csv"
+                    >
+
+                    <button id="analyze-btn">
+                        Analyze Network Traffic
+                    </button>
+
+                </div>
+
+                <p id="ml-status" class="ml-status">
+                    Waiting for network traffic input.
+                </p>
+
+                <div class="ml-results" id="ml-results">
+
+                    <div>
+                        <span>Total Records</span>
+                        <strong id="ml-total">0</strong>
+                    </div>
+
+                    <div>
+                        <span>Attacks Detected</span>
+                        <strong id="ml-detected">0</strong>
+                    </div>
+
+                    <div>
+                        <span>Benign Records</span>
+                        <strong id="ml-benign">0</strong>
+                    </div>
+
+                </div>
+
+<div class="ml-table-section">
+
+    <div class="panel-heading">
+        <div>
+            <p class="eyebrow">MACHINE LEARNING OUTPUT</p>
+            <h3>Network Threat Detection Results</h3>
+        </div>
+    </div>
+
+<div class="ml-controls">
+
+    <div class="filter-group">
+        <label for="ml-filter">Filter predictions</label>
+
+        <select id="ml-filter">
+            <option value="ALL">All Records</option>
+            <option value="ATTACK">Attacks Only</option>
+            <option value="BENIGN">Benign Only</option>
+        </select>
+    </div>
+    <button id="export-ml-csv" type="button">
+    Export CSV Report
+</button>
+
+    <div class="pagination-info">
+        Records per page: 25
+    </div>
+
+</div>
+  
+<div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>RECORD</th>
+                    <th>PREDICTION</th>
+                    <th>ATTACK PROBABILITY</th>
+                    <th>THRESHOLD</th>
+                    <th>SEVERITY</th>
+                </tr>
+            </thead>
+
+            <tbody id="ml-results-table">
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        No network analysis performed yet.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p id="ml-results-count" class="ml-status"></p>
+<div class="pagination">
+
+    <button id="previous-page" disabled>
+        Previous
+    </button>
+
+    <span id="page-number">Page 1</span>
+
+    <button id="next-page" disabled>
+        Next
+    </button>
+
+</div>
+
+
+            </section>
+
+
+            <footer>
+                SENTINELAI © 2026 — AI-POWERED CYBER THREAT DETECTION
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
